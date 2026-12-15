@@ -15,7 +15,7 @@ Future<void> main() async {
     // Background playback + lock-screen / notification controls.
     await JustAudioBackground.init(
       androidNotificationChannelId: 'com.irishradio.app.channel.audio',
-      androidNotificationChannelName: 'Irish Radio playback',
+      androidNotificationChannelName: 'irishradio.org playback',
       androidNotificationOngoing: true,
     );
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -55,7 +55,7 @@ class IrishRadioApp extends StatelessWidget {
       ),
     );
     return MaterialApp(
-      title: 'Irish Radio',
+      title: 'irishradio.org',
       debugShowCheckedModeBanner: false,
       theme: base.copyWith(textTheme: GoogleFonts.interTextTheme(base.textTheme)),
       home: RadioScreen(player: player),
