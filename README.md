@@ -22,6 +22,16 @@ flutter build appbundle          # Play Store
 flutter build web
 ```
 
+## Play Store release
+1. Put the upload keystore in `android/` (e.g. `android/upload-keystore.jks`).
+2. Copy `android/key.properties.example` to `android/key.properties` and fill in
+   the alias and passwords. Both files are git-ignored — never commit them.
+3. Raise `version:` in `pubspec.yaml` (the number after `+` must go up every upload).
+4. `flutter build appbundle --release` → `build/app/outputs/bundle/release/app-release.aab`
+
+Without `key.properties` the release build is signed with the debug key, which
+Google Play rejects.
+
 ## Ads (no app update needed)
 Ads come from `https://irish-radio-ads.vercel.app/ads.json`, maintained in
 [irish-radio-ads](https://github.com/arvindverma63/irish-radio-ads).
